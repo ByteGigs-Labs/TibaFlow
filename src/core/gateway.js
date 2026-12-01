@@ -1,7 +1,7 @@
 import { evaluate } from './engine.js';
 import { createLockout, createRateLimiter, verifyPin } from './security.js';
 import { parseSms } from './sms.js';
-import { indexBy } from './util.js';
+import { indexBy, isoDate } from './util.js';
 
 const SMS_LIMIT = 160;
 const SEEN_CAPACITY = 10_000;
@@ -65,7 +65,7 @@ export function createSmsGateway({ store, registry, today, policy, limits = {} }
     const failures = [];
     for (const { code, qty, expiry } of parsed.items) {
       try {
-        store.dispatch({ type: parsed.type, facilityId, productCode: code, qty, expiry, actor: maskPhone(from), channel: 'sms' });
+        store.dispatch({ type: parsed.type, facilityId, productCode: code, qty, expiry, asOf: isoDate(today()), actor: maskPhone(from), channel: 'sms' });
       } catch (error) {
         failures.push(`${code} not saved: ${error.message}`);
       }

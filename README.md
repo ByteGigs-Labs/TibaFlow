@@ -39,7 +39,7 @@ Requires Node 20+.
 
 ```bash
 npm install        # dev dependency: esbuild only
-npm test           # 41 tests, node:test, no framework
+npm test           # 44 tests, node:test, no framework
 npm start          # builds and serves http://localhost:5173
 npm run build      # writes dist/index.html, a single self-contained file
 ```

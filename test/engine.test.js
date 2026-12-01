@@ -75,6 +75,13 @@ describe('planTransfers', () => {
     assert.ok(transfers.every((t) => t.qty <= 10 * 10));
   });
 
+  it('never plans a transfer from a facility to itself', () => {
+    // Low cover overall, but a short-dated lot makes A both a recipient and a donor of expiring units.
+    const state = twoFacilities({ km: 'far', donorLots: [{ expiry: inDays(5), qty: 100 }], recipientLots: [{ expiry: inDays(300), qty: 500 }] });
+    const { transfers } = planTransfers(analyzeNetwork(state, TODAY), state);
+    assert.ok(transfers.every((t) => t.fromId !== t.toId));
+  });
+
   it('escalates when the only donor is out of range', () => {
     const state = twoFacilities({ km: 'far', donorLots: [{ expiry: inDays(300), qty: 2000 }], recipientLots: [] });
     const { transfers, unmet } = planTransfers(analyzeNetwork(state, TODAY), state);
@@ -112,7 +119,7 @@ describe('store', () => {
 
   it('dispenses first-expiry-first-out and records consumption', () => {
     const store = createStore(state());
-    store.dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 12 });
+    store.dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 12, asOf: isoDate(TODAY) });
     assert.deepEqual(store.getState().lots['A|X'], [{ expiry: inDays(90), qty: 8 }]);
     assert.equal(store.getState().consumption['A|X'].at(-1), 22);
   });
@@ -120,9 +127,21 @@ describe('store', () => {
   it('rejects dispensing more than is on hand and leaves state untouched', () => {
     const store = createStore(state());
     const before = store.getState();
-    assert.throws(() => store.dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 999 }), /Insufficient/);
+    assert.throws(() => store.dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 999, asOf: isoDate(TODAY) }), /Insufficient/);
     assert.equal(store.getState(), before);
     assert.equal(store.getLog().length, 0);
+  });
+
+  it('never dispenses expired lots', () => {
+    const store = createStore(twoFacilities({ donorLots: [{ expiry: inDays(-3), qty: 20 }, { expiry: inDays(60), qty: 30 }], recipientLots: [] }));
+    store.dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 10, asOf: isoDate(TODAY) });
+    assert.deepEqual(store.getState().lots['A|X'], [{ expiry: inDays(-3), qty: 20 }, { expiry: inDays(60), qty: 20 }]);
+    assert.throws(() => store.dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 25, asOf: isoDate(TODAY) }), /in-date/);
+  });
+
+  it('rejects dispensing without a date', () => {
+    const store = createStore(state());
+    assert.throws(() => store.dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 1 }), /asOf/);
   });
 
   it('moves exact lots on transfer and appends to the audit log', () => {
@@ -135,7 +154,7 @@ describe('store', () => {
 
   it('does not mutate the seed it was created from', () => {
     const seed = state();
-    createStore(seed).dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 5 });
+    createStore(seed).dispatch({ type: 'DISPENSED', facilityId: 'A', productCode: 'X', qty: 5, asOf: isoDate(TODAY) });
     assert.equal(seed.lots['A|X'][0].qty, 10);
   });
 });

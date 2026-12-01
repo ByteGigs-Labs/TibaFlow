@@ -12,11 +12,13 @@ const normalize = (lots) => {
 
 const updateLots = (state, key, fn) => ({ ...state, lots: { ...state.lots, [key]: normalize(fn(state.lots[key] ?? [])) } });
 
-function removeFefo(lots, qty) {
-  if (sum(lots, (l) => l.qty) < qty) throw new DomainError('Insufficient stock');
+/** Dispense first-expiry-first-out from lots still in date on `asOf`; expired lots are never dispensed. */
+function removeFefo(lots, qty, asOf) {
+  const usable = (lot) => lot.expiry > asOf;
+  if (sum(lots.filter(usable), (l) => l.qty) < qty) throw new DomainError('Insufficient in-date stock');
   let left = qty;
   return lots.map((lot) => {
-    const take = Math.min(lot.qty, left);
+    const take = usable(lot) ? Math.min(lot.qty, left) : 0;
     left -= take;
     return { ...lot, qty: lot.qty - take };
   });
@@ -35,9 +37,10 @@ const reducers = {
   STOCK_COUNT: (state, { facilityId, productCode, expiry, qty }) =>
     updateLots(state, positionKey(facilityId, productCode), (lots) => [...lots.filter((l) => l.expiry !== expiry), { expiry, qty }]),
 
-  DISPENSED: (state, { facilityId, productCode, qty }) => {
+  DISPENSED: (state, { facilityId, productCode, qty, asOf }) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf ?? '')) throw new DomainError('DISPENSED needs an asOf date');
     const key = positionKey(facilityId, productCode);
-    const next = updateLots(state, key, (lots) => removeFefo(lots, qty));
+    const next = updateLots(state, key, (lots) => removeFefo(lots, qty, asOf));
     const history = [...(state.consumption[key] ?? [0])];
     history[history.length - 1] += qty;
     return { ...next, consumption: { ...state.consumption, [key]: history } };

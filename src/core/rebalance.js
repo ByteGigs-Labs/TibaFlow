@@ -71,7 +71,7 @@ export function planTransfers(positions, state, policy = POLICY) {
 
       for (const { donor, km } of candidates) {
         if (need <= 0) break;
-        if (km > policy.maxTransferKm || donor.available <= 0) continue;
+        if (donor.position.facilityId === recipient.facilityId || km > policy.maxTransferKm || donor.available <= 0) continue;
         const { picks, taken } = pickLots(donor, recipient.adc, received, Math.min(need, donor.available));
         if (taken < policy.minTransferUnits) continue;
 
