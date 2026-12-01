@@ -2,7 +2,7 @@
 
 **No clinic runs dry while the next one lets medicine expire.**
 
-[Live demo](https://bytegigs-labs.github.io/TibaFlow/) · [Pitch deck](docs/deck/) · [Devpost copy](DEVPOST.md)
+[Live demo](https://bytegigs-labs.github.io/TibaFlow/) · [Pitch deck](docs/deck/README.md)
 
 TibaFlow predicts medicine stockouts weeks ahead from plain SMS reports, and moves near-expiry surplus between nearby clinics before it is wasted. *Tiba* is Swahili for treatment.
 
