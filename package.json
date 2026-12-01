@@ -1,0 +1,18 @@
+{
+  "name": "tibaflow",
+  "version": "1.0.0",
+  "description": "Predicts clinic medicine stockouts from plain SMS and redistributes near-expiry surplus between nearby facilities.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs --serve"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

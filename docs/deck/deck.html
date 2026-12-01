@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TibaFlow — pitch deck</title>
+<style>
+  :root { --ink:#0f1c2b; --ink2:#44546a; --ink3:#7a8799; --paper:#f5f3ee; --accent:#0b7a6f; --gold:#f7c948; --critical:#c8372d; --low:#d98a1c; --ok:#2e8f5e; --surplus:#2f6fd0; --escalate:#6b4fbb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; background:#ccc; -webkit-font-smoothing:antialiased; }
+  .slide { width:1500px; height:1000px; position:relative; overflow:hidden; background:var(--paper); color:var(--ink); padding:84px 96px; display:flex; flex-direction:column; margin-bottom:20px; }
+  .dark { background:var(--ink); color:#fff; }
+  .kicker { font-size:18px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:22px; }
+  .dark .kicker { color:var(--gold); }
+  h1 { font-size:96px; line-height:1; letter-spacing:-.04em; }
+  h2 { font-size:60px; line-height:1.05; letter-spacing:-.03em; max-width:1200px; }
+  .lead { font-size:28px; line-height:1.4; color:var(--ink2); max-width:1100px; margin-top:26px; }
+  .dark .lead { color:#c1ccd9; }
+  .foot { position:absolute; left:96px; right:96px; bottom:40px; display:flex; justify-content:space-between; font-size:14px; color:var(--ink3); }
+  .dark .foot { color:#7d8ca0; }
+  .src { font-size:13px; color:var(--ink3); line-height:1.5; max-width:1100px; }
+  .grow { flex:1; }
+  .row { display:flex; gap:28px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card { background:#fff; border-radius:20px; padding:30px 32px; box-shadow:0 1px 2px rgb(15 28 43 / .06), 0 14px 40px -20px rgb(15 28 43 / .3); }
+  .dark .card { background:#17283b; box-shadow:none; }
+  .stat { font-size:76px; font-weight:800; letter-spacing:-.04em; line-height:1; }
+  .card p { font-size:21px; line-height:1.4; color:var(--ink2); margin-top:14px; }
+  .dark .card p { color:#c1ccd9; }
+  .card h3 { font-size:26px; letter-spacing:-.01em; }
+  .tag { display:inline-block; padding:6px 14px; border-radius:99px; font-size:16px; font-weight:700; color:#fff; }
+  .mark { width:84px; height:84px; }
+  .mark rect { fill:var(--accent); } .mark path { stroke:#fff; stroke-width:3; stroke-linecap:round; fill:none; } .mark circle { fill:var(--gold); }
+  .num { font-size:20px; font-weight:800; color:var(--accent); width:46px; height:46px; border-radius:50%; border:2px solid var(--accent); display:grid; place-items:center; margin-bottom:18px; }
+  ul.clean { list-style:none; display:grid; gap:14px; }
+  ul.clean li { font-size:22px; line-height:1.35; padding-left:30px; position:relative; color:var(--ink2); }
+  ul.clean li::before { content:""; position:absolute; left:0; top:10px; width:12px; height:12px; border-radius:3px; background:var(--accent); }
+  .dark ul.clean li { color:#c1ccd9; }
+  .shot { border-radius:16px; overflow:hidden; box-shadow:0 30px 80px -30px rgb(0 0 0 / .6); }
+  .shot img { display:block; width:100%; }
+  table.price { width:100%; border-collapse:collapse; font-size:21px; }
+  table.price td, table.price th { padding:14px 12px; border-bottom:1px solid #e3e0d8; text-align:left; }
+  table.price th { font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); }
+  .sdg { display:flex; gap:14px; flex-wrap:wrap; }
+  .sdg span { padding:10px 18px; border-radius:12px; font-weight:700; font-size:19px; color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide dark">
+  <div class="row" style="align-items:center;gap:22px">
+    <svg class="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M9 16h14M16 9v14"/><circle cx="24" cy="8" r="3"/></svg>
+    <span style="font-size:34px;font-weight:800;letter-spacing:-.02em">TibaFlow</span>
+  </div>
+  <div class="grow"></div>
+  <h1 style="max-width:1250px">No clinic runs dry while the next one lets medicine expire.</h1>
+  <p class="lead">Predicts medicine stockouts weeks ahead from plain SMS reports, and moves near-expiry surplus between nearby clinics before it is wasted.</p>
+  <div class="sdg" style="margin-top:44px">
+    <span style="background:#4c9f38">SDG 3.3 · End HIV, TB, malaria</span>
+    <span style="background:#4c9f38">SDG 3.8 · Access to essential medicines</span>
+    <span style="background:#bf8b2e">SDG 12.5 · Cut waste</span>
+  </div>
+  <div class="grow"></div>
+  <div class="foot"><span>Code for Change 2026 · HackathonForEveryone</span><span>tiba (Swahili): treatment, cure</span></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <div class="kicker">The problem · 2026</div>
+  <h2>Aid cuts have turned medicine supply into a daily emergency.</h2>
+  <div class="grid3" style="margin-top:56px">
+    <div class="card"><div class="stat" style="color:var(--critical)">~70%</div><p>of Kenya's HIV programming relied on US funding, along with about 30% of ARV procurement.</p></div>
+    <div class="card"><div class="stat" style="color:var(--critical)">14%</div><p>of Kenyan facilities ran out of preventive TB therapy for children after the funding shock.</p></div>
+    <div class="card"><div class="stat" style="color:var(--critical)">218 days</div><p>the longest stockout of STI treatments recorded in surveyed Kenyan counties in 2025.</p></div>
+  </div>
+  <p class="lead" style="margin-top:44px">Across Africa the pattern repeats: Malawi warned of TB-drug stockouts, and South Africa's public clinics now report their worst essential-medicine shortages yet.</p>
+  <div class="grow"></div>
+  <p class="src">Sources: The Standard (Kenya); Health Policy Watch / SHARP Project; Afrobarometer; TimesLive (Nov 2026).</p>
+</section>
+
+<!-- 3. Paradox -->
+<section class="slide dark">
+  <div class="kicker">The paradox</div>
+  <h2>The medicine often exists. It's on the wrong shelf.</h2>
+  <div class="grid2" style="margin-top:56px">
+    <div class="card"><div class="stat" style="color:var(--gold)">90 million</div><p>tablets for neglected tropical diseases in Africa were projected by WHO to expire by May 2026 after treatment campaigns stalled.</p></div>
+    <div class="card"><div class="stat" style="color:var(--gold)">$34 million</div><p>of HIV medicines and supplies sat at Kenya's MEDS warehouse at one point, unable to move without US funding.</p></div>
+  </div>
+  <p class="lead" style="margin-top:44px">Meanwhile, clinics 70 km apart can sit at opposite extremes: one rationing ARVs, the other watching its packs approach expiry. Nobody sees both shelves at once.</p>
+  <div class="grow"></div>
+  <p class="src" style="color:#7d8ca0">Sources: WHO figures via Thomson Reuters Foundation (TimesLive, Aug 2025); The Standard (Kenya).</p>
+</section>
+
+<!-- 4. Why tools fail -->
+<section class="slide">
+  <div class="kicker">Why today's tools miss it</div>
+  <h2>Reporting is monthly, smartphone-first, and blind to neighbours.</h2>
+  <div class="grid3" style="margin-top:56px">
+    <div class="card"><h3>Too slow</h3><p>Monthly facility reports surface a stockout after patients have already been turned away.</p></div>
+    <div class="card"><h3>Too heavy</h3><p>Dashboards assume smartphones, data bundles and stable power. Remote pharmacies have a feature phone.</p></div>
+    <div class="card"><h3>No lateral view</h3><p>Systems track each facility upward to the county. Transfers between neighbours happen by phone call and luck.</p></div>
+  </div>
+  <div class="grow"></div>
+  <p class="lead" style="font-size:34px;color:var(--ink);font-weight:700;max-width:1250px">The gap isn't more medicine. It's seeing the whole network in time, from the phones clinics already have.</p>
+</section>
+
+<!-- 5. Solution -->
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h2>Four steps from a text message to a truck on the road.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px">
+    <div class="card"><div class="num">1</div><h3>Report by SMS</h3><p><code style="font-size:18px">DSP 4821 TLD 3</code><br>Any phone, no app, no data bundle. Strict parser, PIN-verified.</p></div>
+    <div class="card"><div class="num">2</div><h3>Forecast</h3><p>Weighted daily demand catches spikes within days. Expiry simulated lot by lot, first-expiry-first-out.</p></div>
+    <div class="card"><div class="num">3</div><h3>Rebalance</h3><p>Nearest donor within 150 km, soonest-expiring lots first, only what the recipient can use before expiry.</p></div>
+    <div class="card"><div class="num">4</div><h3>Approve</h3><p>One click dispatches, prints a waybill and writes the audit trail. Out of range? Escalated automatically.</p></div>
+  </div>
+  <div class="grow"></div>
+  <p class="lead" style="margin-top:0">A human approves every move. TibaFlow does the seeing and the arithmetic.</p>
+</section>
+
+<!-- 6. Product -->
+<section class="slide dark" style="padding-bottom:60px">
+  <div class="kicker">Working prototype</div>
+  <h2 style="font-size:48px">One screen for the county pharmacist.</h2>
+  <div class="shot" style="margin-top:36px;flex:1"><img src="../gallery/01-dashboard.png" alt="TibaFlow dashboard" style="object-fit:cover;object-position:top;height:100%"></div>
+</section>
+
+<!-- 7. Results -->
+<section class="slide">
+  <div class="kicker">Demo results · 12 facilities, north-eastern Kenya</div>
+  <h2>Every reachable stockout prevented. Every expiring unit put to use.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px">
+    <div class="card"><div class="stat" style="color:var(--ok)">3/3</div><p>imminent stockouts fixed by a neighbour within 103 km</p></div>
+    <div class="card"><div class="stat" style="color:var(--surplus);font-size:56px">KES 79.6k</div><p>of medicine that would have expired, redirected to patients (100%)</p></div>
+    <div class="card"><div class="stat" style="color:var(--accent)">856</div><p>units moved in 3 transfers, each covering 45 days</p></div>
+    <div class="card"><div class="stat" style="color:var(--escalate)">1</div><p>TB shortage escalated: the nearest surplus is 176 km away</p></div>
+  </div>
+  <div class="grow"></div>
+  <p class="lead" style="font-size:30px;color:var(--ink);font-weight:700;margin-bottom:22px">Before: three clinics days from running out, KES 79,620 expiring next door. After: all three at 45 days of cover, nothing wasted.</p>
+  <p class="src">Synthetic stock data on real facility locations. Deterministic seed; reproduce with <code>npm test</code> (41 passing tests).</p>
+</section>
+
+<!-- 8. Security -->
+<section class="slide dark">
+  <div class="kicker">Security & trust by design</div>
+  <h2>Health supply data is a target. We built it like one.</h2>
+  <div class="grid2" style="margin-top:50px;gap:40px">
+    <ul class="clean">
+      <li>Phone bound to facility, PIN hashed with PBKDF2 (120k rounds, per-user salt)</li>
+      <li>Constant-time comparison, lockout after 5 wrong PINs</li>
+      <li>Per-sender rate limit and replay protection by message ID</li>
+      <li>Allow-list SMS grammar: never throws, never evaluates input</li>
+    </ul>
+    <ul class="clean">
+      <li>Zero patient data: stock counts only, privacy by architecture</li>
+      <li>Append-only, frozen audit log with masked phone numbers</li>
+      <li>Hash-pinned Content-Security-Policy, no third-party scripts</li>
+      <li>Spreadsheet-formula injection blocked in waybill exports</li>
+    </ul>
+  </div>
+  <div class="grow"></div>
+  <p class="lead" style="font-size:30px;color:#fff;font-weight:700">Security controls are unit-tested: 41 tests, zero runtime dependencies.</p>
+</section>
+
+<!-- 9. Business model -->
+<section class="slide">
+  <div class="kicker">Business model</div>
+  <h2>Free for clinics. Paid by the people who lose money on expiry.</h2>
+  <div class="grid2" style="margin-top:44px;gap:40px;align-items:start">
+    <table class="price">
+      <tr><th>Customer</th><th>Plan</th><th>Price</th></tr>
+      <tr><td>Public &amp; faith-based clinics</td><td>Report &amp; receive alerts</td><td><b>Free</b></td></tr>
+      <tr><td>County health departments</td><td>Network dashboard</td><td><b>$15</b> / facility / mo</td></tr>
+      <tr><td>NGOs, distributors, pharmacy chains</td><td>Multi-network + API</td><td><b>$25</b> / facility / mo</td></tr>
+    </table>
+    <div class="card">
+      <h3>Pays for itself with 5 packs</h3>
+      <p>$15 ≈ KES 1,950 ≈ the cost of five packs of TLD. Rescue five packs per facility per month from expiry and the county breaks even, before counting a single stockout avoided.</p>
+      <p style="margin-top:18px">A 150-facility county ≈ <b>$27k / year</b>. Kenya alone has 47 counties.</p>
+    </div>
+  </div>
+  <div class="grow"></div>
+  <p class="src">Pack price is the demo's assumption (KES 420). Exchange rate ≈ KES 129/USD.</p>
+</section>
+
+<!-- 10. Roadmap -->
+<section class="slide dark">
+  <div class="kicker">What's next</div>
+  <h2>From prototype to a 90-day county pilot.</h2>
+  <div class="grid3" style="margin-top:56px">
+    <div class="card"><h3 style="color:var(--gold)">Month 1</h3><p>Live SMS shortcode via an African SMS gateway; enrol 30 facilities in one county.</p></div>
+    <div class="card"><h3 style="color:var(--gold)">Month 2</h3><p>Sync with KHIS / DHIS2 so no one reports twice; USSD menus for guided reporting.</p></div>
+    <div class="card"><h3 style="color:var(--gold)">Month 3</h3><p>Route batching so one vehicle serves several transfers; measure stockout-days and expiry avoided.</p></div>
+  </div>
+  <div class="grow"></div>
+  <p class="lead" style="font-size:34px;color:#fff;font-weight:700">The medicine is already in the system. TibaFlow gets it to the patient.</p>
+  <div class="foot"><span>TibaFlow · open source (MIT)</span><span>Code for Change 2026</span></div>
+</section>
+
+</body>
+</html>

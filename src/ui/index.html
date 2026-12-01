@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--CSP-->
+  <title>TibaFlow · Medicine stockout early warning & redistribution</title>
+  <meta name="description" content="Predicts clinic medicine stockouts from plain SMS and moves near-expiry surplus to nearby facilities before it is wasted.">
+  <!--STYLE-->
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 16h14M16 9v14" /><circle cx="24" cy="8" r="3"/></svg>
+      <div>
+        <strong>TibaFlow</strong>
+        <span id="network" class="brand__sub"></span>
+      </div>
+    </div>
+    <div class="topbar__meta">
+      <span class="badge">Synthetic demo data</span>
+      <time id="today"></time>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Product filter"></nav>
+    <section id="kpis" class="kpis" aria-label="Network summary"></section>
+
+    <section class="panel panel--map">
+      <header class="panel__head">
+        <div><h2>Network map</h2><p class="muted">Rings show the 150 km transfer reach around facilities at risk.</p></div>
+        <ul class="key">
+          <li><i class="dot dot--critical"></i>Stockout &lt;14d</li>
+          <li><i class="dot dot--low"></i>Low</li>
+          <li><i class="dot dot--ok"></i>Healthy</li>
+          <li><i class="dot dot--surplus"></i>Surplus</li>
+        </ul>
+      </header>
+      <div id="map" class="map"></div>
+    </section>
+
+    <section class="panel panel--queue">
+      <header class="panel__head">
+        <div><h2>Action queue</h2><p class="muted">Ranked by urgency, then by value saved from expiry.</p></div>
+        <button id="export" class="btn btn--ghost" type="button">Export all waybills</button>
+      </header>
+      <div id="transfers" class="queue"></div>
+    </section>
+
+    <section class="panel panel--sms">
+      <header class="panel__head"><div><h2>SMS reporting</h2><p class="muted">What a pharmacist on a feature phone sends and receives.</p></div></header>
+      <div id="sms"></div>
+    </section>
+
+    <section class="panel panel--table">
+      <header class="panel__head"><div><h2>Stock positions</h2><p class="muted">Forecast from 28 days of dispensing, first-expiry-first-out.</p></div></header>
+      <div id="positions" class="table-wrap"></div>
+    </section>
+
+    <section class="panel panel--audit">
+      <header class="panel__head"><div><h2>Audit trail</h2><p class="muted">Append-only event log. Phone numbers masked.</p></div></header>
+      <div id="audit"></div>
+    </section>
+  </main>
+
+  <footer class="footer muted">TibaFlow · Code for Change 2026 · SDG 3.3 · 3.8 · 12.5 · Facility locations are real towns; all stock figures are synthetic.</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <!--SCRIPT-->
+</body>
+</html>
